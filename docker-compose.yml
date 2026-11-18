@@ -1,0 +1,41 @@
+
+# Docker Compose configuration
+services:
+
+  # SERVICE 1: PostgreSQL Database
+  db:
+    image: postgres:15
+    container_name: cloud_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ikramikram
+      POSTGRES_DB: cloud_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - uni_network
+
+  # SERVICE 2: Flask Application
+  web:
+    build: .
+    container_name: university_web
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/cloud_db
+      SECRET_KEY: super_secret_university_key_123
+    depends_on:
+      - db
+    networks:
+      - uni_network
+
+# Persistent storage
+volumes:
+  postgres_data:
+
+# Private network
+networks:
+  uni_network:
+    driver: bridge

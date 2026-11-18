@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<!-- FORM TO ADD A NEW ANNOUNCEMENT -->
+<div class="form-box">
+    <h2>Add New Announcement</h2>
+    <form method="POST" action="{{ url_for('add_announcement') }}">
+        <label>Title:</label>
+        <input type="text" name="title" required>
+        
+        <label>Content:</label>
+        <textarea name="content" rows="4" required></textarea>
+        
+        <button type="submit" class="btn">Add Announcement</button>
+    </form>
+</div>
+
+<!-- TABLE TO MANAGE EXISTING ANNOUNCEMENTS -->
+<h2>Manage Announcements</h2>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+    {% for ann in announcements %}
+    <tr>
+        <td>{{ ann.title }}</td>
+        <td>{{ ann.created_at.strftime('%Y-%m-%d') }}</td>
+        <td>
+            <!-- EDIT BUTTON -->
+            <a href="{{ url_for('edit_announcement', id=ann.announcement_id) }}" class="btn-sm">Edit</a>
+            <!-- DELETE BUTTON -->
+            <form method="POST" action="{{ url_for('delete_announcement', id=ann.announcement_id) }}" style="display:inline;">
+                <button type="submit" class="btn-sm btn-danger" onclick="return confirmDelete();">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

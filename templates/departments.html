@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>University Departments</h1>
+<div class="grid">
+    {% for dept in departments %}
+    <div class="card">
+        <h3>{{ dept.name }}</h3>
+        <p>{{ dept.description }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
