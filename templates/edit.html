@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBB | Edit Announcement</title>
+    <style>
+        /* ==========================================
+           PAGE-SPECIFIC CSS (Edit Page)
+           ========================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        nav { background-color: #001f3f; color: white; padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .logo { font-family: Georgia, serif; font-size: 1.8rem; font-weight: bold; color: #ffffff; }
+        nav ul { list-style: none; display: flex; gap: 25px; }
+        nav a { color: #b0c4de; text-decoration: none; font-weight: 600; text-transform: uppercase; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #ffffff; border-bottom: 2px solid #00a8ff; padding-bottom: 5px; }
+
+        .container { max-width: 800px; margin: 60px auto; padding: 0 20px; }
+        .form-box { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-top: 5px solid #f39c12; }
+        h1 { font-family: Georgia, serif; color: #001f3f; margin-bottom: 30px; text-align: center; }
+        
+        label { display: block; font-weight: 600; color: #001f3f; margin-bottom: 8px; margin-top: 15px; }
+        input, textarea { width: 100%; padding: 12px; border: 2px solid #e1e8ed; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+        input:focus, textarea:focus { border-color: #f39c12; outline: none; }
+        
+        .btn-group { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { padding: 14px 25px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; text-decoration: none; text-align: center; transition: background 0.3s; flex: 1; }
+        .btn-save { background-color: #f39c12; color: white; }
+        .btn-save:hover { background-color: #d68910; }
+        .btn-cancel { background-color: #95a5a6; color: white; }
+        .btn-cancel:hover { background-color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">UMBB Portal</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/departments">Departments</a></li>
+            <li><a href="/announcements">Announcements</a></li>
+            <li><a href="/admin" class="active">Admin Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="form-box">
+            <h1>Edit Announcement</h1>
+            
+            <form method="POST">
+                <label>Announcement Title</label>
+                <input type="text" name="title" value="{{ announcement.title }}" required>
+                
+                <label>Content</label>
+                <textarea name="content" rows="6" required>{{ announcement.content }}</textarea>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-save">Update Announcement</button>
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

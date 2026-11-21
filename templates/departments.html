@@ -1,13 +1,57 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBB | Departments</title>
+    <style>
+        /* ==========================================
+           PAGE-SPECIFIC CSS (Departments)
+           ========================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        nav { background-color: #001f3f; color: white; padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .logo { font-family: Georgia, serif; font-size: 1.8rem; font-weight: bold; color: #ffffff; }
+        nav ul { list-style: none; display: flex; gap: 25px; }
+        nav a { color: #b0c4de; text-decoration: none; font-weight: 600; text-transform: uppercase; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #ffffff; border-bottom: 2px solid #00a8ff; padding-bottom: 5px; }
+        
+        .container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        h1 { font-family: Georgia, serif; color: #001f3f; font-size: 2.5rem; text-align: center; margin-bottom: 40px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+        .card { background: white; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); text-align: center; border-bottom: 5px solid #00a8ff; transition: transform 0.3s; }
+        .card:hover { transform: scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .card h3 { color: #001f3f; font-size: 1.4rem; margin-bottom: 15px; }
+        .card p { color: #666; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">UMBB Portal</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/departments" class="active">Departments</a></li>
+            <li><a href="/announcements">Announcements</a></li>
+            {% if session.get('admin_logged_in') %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                <li><a href="/logout">Logout</a></li>
+            {% else %}
+                <li><a href="/login">Admin Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
 
-{% block content %}
-<h1>University Departments</h1>
-<div class="grid">
-    {% for dept in departments %}
-    <div class="card">
-        <h3>{{ dept.name }}</h3>
-        <p>{{ dept.description }}</p>
+    <div class="container">
+        <h1>University Departments</h1>
+        <div class="grid">
+            {% for dept in departments %}
+            <div class="card">
+                <h3>{{ dept.name }}</h3>
+                <p>{{ dept.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
     </div>
-    {% endfor %}
-</div>
-{% endblock %}
+</body>
+</html>

@@ -117,6 +117,7 @@ def logout():
 # ADMIN ROUTES (Protected)
 # ==========================================
 
+
 @app.route('/admin')
 def admin_dashboard():
     # Security check: If not logged in, kick them to the login page
@@ -181,7 +182,30 @@ def delete_announcement(id):
 
 
 with app.app_context():
-    db.create_all()  # Creates tables if they don't exist
+
+    db.create_all()# Creates tables if they don't exist
+
+    # Check if the admin already exists
+    existing_admin = AdminUser.query.filter_by(username="admin").first()
+
+    if existing_admin is None:
+
+        password = "admin123"
+
+        hashed_password = generate_password_hash(password)
+
+        new_admin = AdminUser(
+            username="admin",
+            password_hash=hashed_password
+        )
+
+        db.session.add(new_admin)
+        db.session.commit()
+
+        print("Admin created successfully!")
+
+    else:
+        print("Admin already exists!")
 
 
 

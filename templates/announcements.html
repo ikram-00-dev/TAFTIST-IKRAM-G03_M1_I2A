@@ -1,16 +1,61 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBB | Announcements</title>
+    <style>
+        /* ==========================================
+           PAGE-SPECIFIC CSS (Announcements)
+           ========================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        nav { background-color: #001f3f; color: white; padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .logo { font-family: Georgia, serif; font-size: 1.8rem; font-weight: bold; color: #ffffff; }
+        nav ul { list-style: none; display: flex; gap: 25px; }
+        nav a { color: #b0c4de; text-decoration: none; font-weight: 600; text-transform: uppercase; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #ffffff; border-bottom: 2px solid #00a8ff; padding-bottom: 5px; }
 
-{% block content %}
-<h1>Latest Announcements</h1>
-<div class="announcement-list">
-    {% for ann in announcements %}
-    <div class="card announcement-card">
-        <h3>{{ ann.title }}</h3>
-        <small>Posted on: {{ ann.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
-        <p>{{ ann.content }}</p>
+        .container { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+        h1 { font-family: Georgia, serif; color: #001f3f; font-size: 2.5rem; text-align: center; margin-bottom: 40px; }
+        
+        .announcement-list { display: flex; flex-direction: column; gap: 25px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border-left: 6px solid #00a8ff; transition: transform 0.2s; }
+        .card:hover { transform: translateX(5px); }
+        .card h3 { color: #001f3f; font-size: 1.4rem; margin-bottom: 10px; }
+        .card small { display: block; color: #888; font-size: 0.9rem; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .card p { color: #444; font-size: 1.05rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">UMBB Portal</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/departments">Departments</a></li>
+            <li><a href="/announcements" class="active">Announcements</a></li>
+            {% if session.get('admin_logged_in') %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                <li><a href="/logout">Logout</a></li>
+            {% else %}
+                <li><a href="/login">Admin Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Latest Announcements</h1>
+        <div class="announcement-list">
+            {% for ann in announcements %}
+            <div class="card">
+                <h3>{{ ann.title }}</h3>
+                <small>Posted on: {{ ann.created_at.strftime('%B %d, %Y at %H:%M') }}</small>
+                <p>{{ ann.content }}</p>
+            </div>
+            {% else %}
+            <p style="text-align:center; color:#888;">No announcements yet.</p>
+            {% endfor %}
+        </div>
     </div>
-    {% else %}
-    <p>No announcements yet.</p>
-    {% endfor %}
-</div>
-{% endblock %}
+</body>
+</html>
