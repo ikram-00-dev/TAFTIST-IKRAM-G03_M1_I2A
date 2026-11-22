@@ -10,7 +10,7 @@
     <nav class="navbar">
         <div class="navbar-container">
             <a href="/" class="navbar-logo" style="display:flex; align-items:center; gap:10px;">
-                <img src="https://cdn-icons-png.flaticon.com/512/2997/2997663.png" alt="UMBB Logo" style="height: 40px;"> UMBB Portal
+                <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="UMBB Logo" style="height: 45px; object-fit: contain;"> UMBB Portal
             </a>
             <ul class="navbar-menu">
                 <li><a href="/">Home</a></li>
@@ -31,7 +31,12 @@
         <div class="grid">
             {% for fac in faculties %}
             <div class="card" style="text-align: center;">
-                <img src="https://cdn-icons-png.flaticon.com/512/3242/3242257.png" alt="Faculty Icon" style="height: 60px; margin-bottom: 1rem;">
+                {% if fac.logo_url %}
+                    <img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}" alt="{{ fac.name }} Logo" style="height: 80px; object-fit: contain; margin-bottom: 1rem;">
+                {% else %}
+                    <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Default Faculty Icon" style="height: 60px; margin-bottom: 1rem; object-fit: contain;">
+                {% endif %}
+
                 <h3>{{ fac.name }}</h3>
                 <p>{{ fac.description }}</p>
                 <a href="{{ url_for('faculty_detail', faculty_id=fac.faculty_id) }}" class="btn" style="width: auto; padding: 0.6rem 1.5rem; font-size: 0.8rem;">View Departments</a>

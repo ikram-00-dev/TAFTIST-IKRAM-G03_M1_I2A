@@ -10,8 +10,7 @@
     <nav class="navbar">
         <div class="navbar-container">
             <a href="/" class="navbar-logo" style="display:flex; align-items:center; gap:10px;">
-                <img src="https://cdn-icons-png.flaticon.com/512/2997/2997663.png" alt="UMBB Logo" style="height: 40px;">
-                UMBB Portal
+                <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="UMBB Logo" style="height: 45px; object-fit: contain;">                UMBB Portal
             </a>
             <ul class="navbar-menu">
                 <li><a href="/">Home</a></li>
@@ -35,16 +34,17 @@
     </div>
 
     <div class="container">
+        <!-- Announcements now use the .grid for a side-by-side layout -->
         <h2 class="section-title">Recent Announcements</h2>
-        <div class="announcement-list">
+        <div class="grid">
             {% for ann in recent_announcements %}
-            <div class="announcement-card">
+            <div class="card" style="padding: 1.5rem;"> <!-- Smaller padding -->
                 {% if ann.image_url %}
-                <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" alt="Announcement Image" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem;">
+                <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" alt="Announcement Image" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem;">
                 {% endif %}
-                <h3>{{ ann.title }}</h3>
+                <h3 style="font-size: 1.1rem;">{{ ann.title }}</h3>
                 <small>Posted on: {{ ann.created_at.strftime('%Y-%m-%d') }}</small>
-                <p>{{ ann.content }}</p>
+                <p style="font-size: 0.9rem;">{{ ann.content }}</p>
             </div>
             {% else %}
             <p>No recent announcements.</p>
@@ -55,7 +55,14 @@
         <div class="grid">
             {% for fac in faculties %}
             <div class="card" style="text-align: center;">
-                <img src="https://cdn-icons-png.flaticon.com/512/3242/3242257.png" alt="Faculty Icon" style="height: 60px; margin-bottom: 1rem;">
+                {% if fac.logo_url %}
+                    <img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}" alt="{{ fac.name }} Logo" style="height: 80px; object-fit: contain; margin-bottom: 1rem;">
+                {% else %}
+
+                    <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Default Faculty Icon" style="height: 60px; margin-bottom: 1rem; object-fit: contain;">
+
+                {% endif %}
+
                 <h3>{{ fac.name }}</h3>
                 <p>{{ fac.description }}</p>
                 <a href="{{ url_for('faculty_detail', faculty_id=fac.faculty_id) }}" class="btn" style="width: auto; padding: 0.6rem 1.5rem; font-size: 0.8rem;">View Departments</a>
