@@ -4,47 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMBB | Admin Login</title>
-    <style>
-        /* ==========================================
-           PAGE-SPECIFIC CSS (Login)
-           ========================================== */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
-        
-        nav { background-color: #001f3f; color: white; padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .logo { font-family: Georgia, serif; font-size: 1.8rem; font-weight: bold; color: #ffffff; }
-        nav ul { list-style: none; display: flex; gap: 25px; }
-        nav a { color: #b0c4de; text-decoration: none; font-weight: 600; text-transform: uppercase; transition: color 0.3s; }
-        nav a:hover, nav a.active { color: #ffffff; border-bottom: 2px solid #00a8ff; padding-bottom: 5px; }
-
-        .login-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
-        .form-box { background: white; padding: 50px 40px; border-radius: 15px; width: 100%; max-width: 450px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-top: 6px solid #00a8ff; }
-        .form-box h2 { font-family: Georgia, serif; color: #001f3f; text-align: center; margin-bottom: 30px; font-size: 1.8rem; }
-        
-        label { display: block; font-weight: 600; margin-bottom: 8px; color: #001f3f; font-size: 0.95rem; }
-        input { width: 100%; padding: 14px; margin-bottom: 20px; border: 2px solid #e1e8ed; border-radius: 8px; font-size: 1rem; transition: border 0.3s; }
-        input:focus { border-color: #00a8ff; outline: none; }
-        
-        .btn { width: 100%; padding: 15px; background-color: #00a8ff; color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background 0.3s, transform 0.1s; margin-top: 10px; }
-        .btn:hover { background-color: #0084c7; transform: translateY(-2px); }
-
-        .alert { padding: 15px; margin-bottom: 25px; border-radius: 8px; text-align: center; font-weight: 600; }
-        .alert-success { background: #d4edda; color: #155724; }
-        .alert-danger { background: #f8d7da; color: #721c24; }
-        .alert-info { background: #d1ecf1; color: #0c5460; }
-        .alert-warning { background: #fff3cd; color: #856404; }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav>
-        <div class="logo">UMBB Portal</div>
-        <ul>
+  <nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="navbar-logo">UMBB Portal</a>
+        <ul class="navbar-menu">
             <li><a href="/">Home</a></li>
             <li><a href="/departments">Departments</a></li>
             <li><a href="/announcements">Announcements</a></li>
-            <li><a href="/login" class="active">Admin Login</a></li>
+            {% if session.get('admin_logged_in') %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                <li><a href="/logout" class="btn-nav">Logout</a></li>
+            {% else %}
+                <li><a href="/login" class="btn-nav">Admin Login</a></li>
+            {% endif %}
         </ul>
-    </nav>
+    </div>
+  </nav>
 
     <div class="login-container">
         <div class="form-box">
@@ -69,5 +47,7 @@
             </form>
         </div>
     </div>
+    <!-- Link to the new JavaScript -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 </html>

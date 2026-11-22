@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBB | {{ faculty.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-logo" style="display:flex; align-items:center; gap:10px;">
+                <img src="https://cdn-icons-png.flaticon.com/512/2997/2997663.png" alt="UMBB Logo" style="height: 40px;"> UMBB Portal
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/faculties">Faculties</a></li>
+                <li><a href="/announcements">Announcements</a></li>
+                {% if session.get('admin_logged_in') %}
+                    <li><a href="/admin">Admin Dashboard</a></li>
+                    <li><a href="/logout" class="btn-nav">Logout</a></li>
+                {% else %}
+                    <li><a href="/login" class="btn-nav">Admin Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 120px;">
+        <a href="/faculties" style="color: var(--celeste); text-decoration: none; font-family: var(--font-mono); font-weight: bold;">&larr; Back to Faculties</a>
+        <h2 class="section-title" style="margin-top: 1rem;">{{ faculty.name }}</h2>
+        <p style="margin-bottom: 2rem; color: var(--gray-700);">{{ faculty.description }}</p>
+
+        <h3 style="color: var(--blue-deep); margin-bottom: 1.5rem;">Departments</h3>
+        <div class="grid">
+            {% for dept in faculty.departments %}
+            <div class="card">
+                <h3>{{ dept.name }}</h3>
+                <p>{{ dept.description }}</p>
+            </div>
+            {% else %}
+            <p>No departments created yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

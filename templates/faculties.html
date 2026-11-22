@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMBB | Faculties</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-logo" style="display:flex; align-items:center; gap:10px;">
+                <img src="https://cdn-icons-png.flaticon.com/512/2997/2997663.png" alt="UMBB Logo" style="height: 40px;"> UMBB Portal
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/faculties">Faculties</a></li>
+                <li><a href="/announcements">Announcements</a></li>
+                {% if session.get('admin_logged_in') %}
+                    <li><a href="/admin">Admin Dashboard</a></li>
+                    <li><a href="/logout" class="btn-nav">Logout</a></li>
+                {% else %}
+                    <li><a href="/login" class="btn-nav">Admin Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 120px;">
+        <h2 class="section-title">Our Faculties</h2>
+        <div class="grid">
+            {% for fac in faculties %}
+            <div class="card" style="text-align: center;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3242/3242257.png" alt="Faculty Icon" style="height: 60px; margin-bottom: 1rem;">
+                <h3>{{ fac.name }}</h3>
+                <p>{{ fac.description }}</p>
+                <a href="{{ url_for('faculty_detail', faculty_id=fac.faculty_id) }}" class="btn" style="width: auto; padding: 0.6rem 1.5rem; font-size: 0.8rem;">View Departments</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
