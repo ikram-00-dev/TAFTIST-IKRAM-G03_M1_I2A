@@ -2,52 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMBB | Admin Login</title>
+    <title>UMBB | Login</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: var(--bg-color); }
+        .login-box { background: var(--white); padding: 40px; border-radius: 8px; border-top: 5px solid var(--accent); box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .login-box h2 { text-align: center; color: var(--primary); margin-bottom: 30px; }
+        .login-box img { display: block; margin: 0 auto 20px; height: 80px; }
+    </style>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="navbar-container">
-        <a href="/" class="navbar-logo">UMBB Portal</a>
-        <ul class="navbar-menu">
-            <li><a href="/">Home</a></li>
-            <li><a href="/departments">Departments</a></li>
-            <li><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}
-                <li><a href="/admin">Admin Dashboard</a></li>
-                <li><a href="/logout" class="btn-nav">Logout</a></li>
-            {% else %}
-                <li><a href="/login" class="btn-nav">Admin Login</a></li>
-            {% endif %}
-        </ul>
+    <div class="login-box">
+        <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">
+        <h2>Administrator Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}{% for category, message in messages %}<div class="alert" style="background: #f8d7da; color: #721c24;">{{ message }}</div>{% endfor %}{% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>Username</label><input type="text" name="username" required>
+            <label>Password</label><input type="password" name="password" required>
+            <button type="submit" class="btn-main" style="margin-top: 10px;">Sign In</button>
+        </form>
+        <div style="text-align: center; margin-top: 20px;"><a href="/" style="color: var(--text-light); text-decoration: none;">&larr; Back to Home</a></div>
     </div>
-  </nav>
-
-    <div class="login-container">
-        <div class="form-box">
-            <h2>Administrator Login</h2>
-            
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{ category }}">{{ message }}</div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
-
-            <form method="POST" action="{{ url_for('login') }}">
-                <label>Username</label>
-                <input type="text" name="username" placeholder="Enter admin username" required>
-                
-                <label>Password</label>
-                <input type="password" name="password" placeholder="Enter password" required>
-                
-                <button type="submit" class="btn">Sign In</button>
-            </form>
-        </div>
-    </div>
-    <!-- Link to the new JavaScript -->
-    <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 </html>

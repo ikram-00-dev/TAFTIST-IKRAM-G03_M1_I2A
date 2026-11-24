@@ -15,19 +15,17 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 UPLOAD_FOLDER = os.path.join('static', 'uploads')
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-if not os.path.exists(UPLOAD_FOLDER):
-    os.makedirs(UPLOAD_FOLDER)
+if not os.path.exists(UPLOAD_FOLDER): os.makedirs(UPLOAD_FOLDER)
 
 db = SQLAlchemy(app)
 
 
-# --- DATABASE MODELS ---
 class Faculty(db.Model):
     __tablename__ = 'faculty'
     faculty_id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text)
-    logo_url = db.Column(db.String(255))  # NEW: Faculty Logo
+    logo_url = db.Column(db.String(255))
     departments = db.relationship('Department', backref='faculty', cascade="all, delete-orphan")
 
 
@@ -55,7 +53,6 @@ class AdminUser(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
 
 
-# --- PUBLIC ROUTES ---
 @app.route('/')
 def home():
     faculties = Faculty.query.all()
@@ -81,7 +78,6 @@ def announcements_page():
     return render_template('announcements.html', announcements=announcements)
 
 
-# --- AUTH ROUTES ---
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -103,15 +99,20 @@ def logout():
     return redirect(url_for('home'))
 
 
-# --- ADMIN DASHBOARD & CRUD ---
 @app.route('/admin')
 def admin_dashboard():
-    if not session.get('admin_logged_in'):
-        return redirect(url_for('login'))
+    if not session.get('admin_logged_in'): return redirect(url_for('login'))
     announcements = Announcement.query.order_by(Announcement.created_at.desc()).all()
     faculties = Faculty.query.all()
     departments = Department.query.all()
-    return render_template('admin.html', announcements=announcements, faculties=faculties, departments=departments)
+    # Check if we are editing an announcement
+    edit_ann = None
+    edit_id = request.args.get('edit_ann')
+    if edit_id:
+        edit_ann = Announcement.query.get(edit_id)
+
+    return render_template('admin.html', announcements=announcements, faculties=faculties, departments=departments,
+                           edit_ann=edit_ann)
 
 
 @app.route('/admin/add_announcement', methods=['POST'])
@@ -132,25 +133,20 @@ def add_announcement():
     return redirect(url_for('admin_dashboard'))
 
 
-# --- NEW: EDIT ANNOUNCEMENT ROUTES ---
-@app.route('/admin/edit_announcement/<int:id>', methods=['GET', 'POST'])
-def edit_announcement(id):
+@app.route('/admin/update_announcement/<int:id>', methods=['POST'])
+def update_announcement(id):
     if not session.get('admin_logged_in'): return redirect(url_for('login'))
     ann = Announcement.query.get_or_404(id)
-
-    if request.method == 'POST':
-        ann.title = request.form.get('title')
-        ann.content = request.form.get('content')
-        file = request.files.get('image')
-        if file and file.filename != '':
-            filename = secure_filename(file.filename)
-            file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
-            ann.image_url = filename
-        db.session.commit()
-        flash('Announcement updated!', 'success')
-        return redirect(url_for('admin_dashboard'))
-
-    return render_template('edit.html', announcement=ann)
+    ann.title = request.form.get('title')
+    ann.content = request.form.get('content')
+    file = request.files.get('image')
+    if file and file.filename != '':
+        filename = secure_filename(file.filename)
+        file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+        ann.image_url = filename
+    db.session.commit()
+    flash('Announcement updated!', 'success')
+    return redirect(url_for('admin_dashboard'))
 
 
 @app.route('/admin/delete_announcement/<int:id>', methods=['POST'])
@@ -169,17 +165,25 @@ def add_faculty():
     name = request.form.get('name')
     desc = request.form.get('description')
     file = request.files.get('logo')
-
     logo_url = None
     if file and file.filename != '':
         filename = secure_filename(file.filename)
         file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
         logo_url = filename
-
     if name:
         db.session.add(Faculty(name=name, description=desc, logo_url=logo_url))
         db.session.commit()
         flash('Faculty added!', 'success')
+    return redirect(url_for('admin_dashboard'))
+
+
+@app.route('/admin/delete_faculty/<int:id>', methods=['POST'])
+def delete_faculty(id):
+    if not session.get('admin_logged_in'): return redirect(url_for('login'))
+    fac = Faculty.query.get_or_404(id)
+    db.session.delete(fac)
+    db.session.commit()
+    flash('Faculty deleted!', 'info')
     return redirect(url_for('admin_dashboard'))
 
 
@@ -195,14 +199,6 @@ def add_department():
         flash('Department added!', 'success')
     return redirect(url_for('admin_dashboard'))
 
-@app.route('/admin/delete_faculty/<int:id>', methods=['POST'])
-def delete_faculty(id):
-    if not session.get('admin_logged_in'): return redirect(url_for('login'))
-    fac = Faculty.query.get_or_404(id)
-    db.session.delete(fac) # This also deletes its departments due to cascade
-    db.session.commit()
-    flash('Faculty and its departments deleted!', 'info')
-    return redirect(url_for('admin_dashboard'))
 
 @app.route('/admin/delete_department/<int:id>', methods=['POST'])
 def delete_department(id):
@@ -213,7 +209,7 @@ def delete_department(id):
     flash('Department deleted!', 'info')
     return redirect(url_for('admin_dashboard'))
 
-# Initialize DB and Default Admin
+
 with app.app_context():
     db.create_all()
     if not AdminUser.query.filter_by(username='admin').first():

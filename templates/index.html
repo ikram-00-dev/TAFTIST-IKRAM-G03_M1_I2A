@@ -7,69 +7,58 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="navbar-container">
-            <a href="/" class="navbar-logo" style="display:flex; align-items:center; gap:10px;">
-                <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="UMBB Logo" style="height: 45px; object-fit: contain;">                UMBB Portal
-            </a>
-            <ul class="navbar-menu">
-                <li><a href="/">Home</a></li>
-                <li><a href="/faculties">Faculties</a></li>
-                <li><a href="/announcements">Announcements</a></li>
-                {% if session.get('admin_logged_in') %}
-                    <li><a href="/admin">Admin Dashboard</a></li>
-                    <li><a href="/logout" class="btn-nav">Logout</a></li>
-                {% else %}
-                    <li><a href="/login" class="btn-nav">Admin Login</a></li>
-                {% endif %}
-            </ul>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
+            <span>UMBB Portal</span>
         </div>
-    </nav>
-
-    <div class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Plateforme of information about university <br><span style="color: var(--celeste);">Mohamed Boughera Boumerdas</span></h1>
-            <p class="hero-subtitle">Empowering Minds, Shaping Futures. Discover our faculties and stay updated with the latest announcements.</p>
-        </div>
-    </div>
-
-    <div class="container">
-        <!-- Announcements now use the .grid for a side-by-side layout -->
-        <h2 class="section-title">Recent Announcements</h2>
-        <div class="grid">
-            {% for ann in recent_announcements %}
-            <div class="card" style="padding: 1.5rem;"> <!-- Smaller padding -->
-                {% if ann.image_url %}
-                <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" alt="Announcement Image" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem;">
-                {% endif %}
-                <h3 style="font-size: 1.1rem;">{{ ann.title }}</h3>
-                <small>Posted on: {{ ann.created_at.strftime('%Y-%m-%d') }}</small>
-                <p style="font-size: 0.9rem;">{{ ann.content }}</p>
-            </div>
+        <ul class="sidebar-menu">
+            <li class="active"><a href="/">Home</a></li>
+            <li><a href="/faculties">Faculties</a></li>
+            <li><a href="/announcements">Announcements</a></li>
+            <li class="menu-title">Administration</li>
+            {% if session.get('admin_logged_in') %}
+                <li><a href="/admin">Admin Dashboard</a></li>
+                <li><a href="/logout">Logout</a></li>
             {% else %}
-            <p>No recent announcements.</p>
-            {% endfor %}
+                <li><a href="/login">Admin Login</a></li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="top-header">
+            <h2 class="page-title" style="margin:0; border:none;">Welcome to UMBB Portal</h2>
         </div>
 
-        <h2 class="section-title" style="margin-top: 4rem;">Our Faculties</h2>
-        <div class="grid">
-            {% for fac in faculties %}
-            <div class="card" style="text-align: center;">
-                {% if fac.logo_url %}
-                    <img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}" alt="{{ fac.name }} Logo" style="height: 80px; object-fit: contain; margin-bottom: 1rem;">
-                {% else %}
+        <div class="hero-grid">
+            <div class="hero-card"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"><div class="hero-card-text">Academics</div></div>
+            <div class="hero-card"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"><div class="hero-card-text">Future Students</div></div>
+            <div class="hero-card"><img src="https://images.unsplash.com/photo-1758270705317-3ef6142d306f?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"><div class="hero-card-text">Student Life</div></div>
+        </div>
 
-                    <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Default Faculty Icon" style="height: 60px; margin-bottom: 1rem; object-fit: contain;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 class="page-title" style="margin:0; border:none;">Recent Announcements</h2>
+            <a href="/announcements" style="background: var(--accent); color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">View All</a>
+        </div>
 
+        <div class="announcement-grid">
+            {% for ann in recent_announcements %}
+            <div class="ann-card">
+                <div class="ann-image-wrapper">
+                {% if ann.image_url %}
+                   <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" class="ann-image">
                 {% endif %}
-
-                <h3>{{ fac.name }}</h3>
-                <p>{{ fac.description }}</p>
-                <a href="{{ url_for('faculty_detail', faculty_id=fac.faculty_id) }}" class="btn" style="width: auto; padding: 0.6rem 1.5rem; font-size: 0.8rem;">View Departments</a>
+                    <div class="date-badge"><span class="month">{{ ann.created_at.strftime('%b') }}</span><span class="day">{{ ann.created_at.strftime('%d') }}</span></div>
+                </div>
+                <div class="ann-content">
+                    <h3 class="ann-title">{{ ann.title }}</h3>
+                    <p class="ann-text">{{ ann.content[:100] }}...</p>
+                    <div class="meta-info">📍 University Campus</div>
+                </div>
             </div>
             {% endfor %}
         </div>
     </div>
-    <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 </html>

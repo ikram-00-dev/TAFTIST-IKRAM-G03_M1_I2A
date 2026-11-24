@@ -2,47 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMBB | Announcements</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="navbar-container">
-            <a href="/" class="navbar-logo" style="display:flex; align-items:center; gap:10px;">
-                <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="UMBB Logo" style="height: 45px; object-fit: contain;"> UMBB Portal
-            </a>
-            <ul class="navbar-menu">
-                <li><a href="/">Home</a></li>
-                <li><a href="/faculties">Faculties</a></li>
-                <li><a href="/announcements">Announcements</a></li>
-                {% if session.get('admin_logged_in') %}
-                    <li><a href="/admin">Admin Dashboard</a></li>
-                    <li><a href="/logout" class="btn-nav">Logout</a></li>
-                {% else %}
-                    <li><a href="/login" class="btn-nav">Admin Login</a></li>
-                {% endif %}
-            </ul>
-        </div>
-    </nav>
-
-    <div class="container" style="margin-top: 120px; max-width: 900px;">
-        <h2 class="section-title">Latest Announcements</h2>
-        <div class="announcement-list">
+    <div class="sidebar">
+        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB Portal</span></div>
+        <ul class="sidebar-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/faculties">Faculties</a></li>
+            <li class="active"><a href="/announcements">Announcements</a></li>
+            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Dashboard</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
+        </ul>
+    </div>
+    <div class="main-wrapper">
+        <h2 class="page-title">All Announcements</h2>
+        <div class="announcement-grid">
             {% for ann in announcements %}
-            <div class="announcement-card">
-                {% if ann.image_url %}
-                <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" alt="Announcement Image" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 4px; margin-bottom: 1.5rem;">
-                {% endif %}
-                <h3>{{ ann.title }}</h3>
-                <small>Posted on: {{ ann.created_at.strftime('%B %d, %Y') }}</small>
-                <p>{{ ann.content }}</p>
+            <div class="ann-card">
+                <div class="ann-image-wrapper">
+                     {% if ann.image_url %}
+                          <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" class="ann-image">
+                     {% endif %}
+                    <div class="date-badge"><span class="month">{{ ann.created_at.strftime('%b') }}</span><span class="day">{{ ann.created_at.strftime('%d') }}</span></div>
+                </div>
+                <div class="ann-content">
+                    <h3 class="ann-title">{{ ann.title }}</h3>
+                    <p class="ann-text">{{ ann.content }}</p>
+                </div>
             </div>
-            {% else %}
-            <p>No announcements yet.</p>
             {% endfor %}
         </div>
     </div>
-    <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 </html>
