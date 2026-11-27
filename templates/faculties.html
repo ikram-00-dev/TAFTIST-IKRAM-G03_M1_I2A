@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>UMBB | Faculties</title>
+    <title>UMBB | Platform</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <style>
         .faculty-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        .fac-card { background: white; padding: 30px; text-align: center; border-radius: 8px; border-top: 4px solid var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .fac-card { background: white; text-align: center; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .fac-card img { height: 80px; object-fit: contain; margin-bottom: 15px; }
         .fac-card h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
         .fac-card p { color: var(--text-light); margin-bottom: 20px; font-size: 0.95rem; }
@@ -15,7 +15,7 @@
 </head>
 <body>
     <div class="sidebar">
-        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB Portal</span></div>
+        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB </span></div>
         <ul class="sidebar-menu">
             <li><a href="/">Home</a></li>
             <li class="active"><a href="/faculties">Faculties</a></li>
@@ -28,7 +28,11 @@
         <div class="faculty-grid">
             {% for fac in faculties %}
             <div class="fac-card">
-                {% if fac.logo_url %}<img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}">{% else %}<img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">{% endif %}
+                {% if fac.logo_url %}
+                  <img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}">
+                {% else %}
+                  <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">
+                {% endif %}
                 <h3>{{ fac.name }}</h3>
                 <p>{{ fac.description }}</p>
                 <a href="{{ url_for('faculty_detail', faculty_id=fac.faculty_id) }}" class="btn-fac">View Departments</a>

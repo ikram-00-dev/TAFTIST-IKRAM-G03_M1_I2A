@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMBB | Admin Dashboard</title>
+    <title>UMBB | Platform</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="sidebar">
         <div class="sidebar-logo">
             <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
-            <span>Admin Panel</span>
+            <span>UMBB</span>
         </div>
         <ul class="sidebar-menu">
             <li class="active"><a href="/admin">Dashboard</a></li>
@@ -22,7 +22,7 @@
             <li><a href="#manage-faculties">Faculties</a></li>
             <li><a href="#manage-departments">Departments</a></li>
             <li class="menu-title">System</li>
-            <li><a href="/logout" style="color: #c0392b;">Log Out</a></li>
+            <li><a href="/logout" style="color: #e63625;">Log Out</a></li>
         </ul>
     </div>
 
@@ -42,7 +42,9 @@
         <!-- EDIT MODE: ONLY SHOW THIS SECTION -->
         <!-- ========================================== -->
         {% if edit_ann %}
-        <div class="form-panel" style="border-left: 5px solid #f39c12;">
+          <div class="form-panel" style="margin: 0;">
+
+
             <h3>Editing Announcement: {{ edit_ann.title }}</h3>
             <form method="POST" action="{{ url_for('update_announcement', id=edit_ann.announcement_id) }}" enctype="multipart/form-data">
                 <label>Title</label>
@@ -62,11 +64,12 @@
                 <input type="file" name="image" accept="image/*" style="border: none; padding: 0;">
 
                 <div style="display: flex; gap: 10px; margin-top: 25px;">
-                    <button type="submit" class="btn-main" style="background: #f39c12;">Update Announcement</button>
+                    <button type="submit" class="btn-main" style="background: #cfa35c;">Update Announcement</button>
                     <a href="{{ url_for('admin_dashboard') }}" class="btn-main" style="background: #999; text-align: center; text-decoration: none;">Cancel & Go Back</a>
                 </div>
             </form>
-        </div>
+          </div>
+
 
         <!-- ========================================== -->
         <!-- NORMAL MODE: SHOW EVERYTHING ELSE -->

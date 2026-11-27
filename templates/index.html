@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMBB | Home</title>
+    <title>UMBB | Platform</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="sidebar">
         <div class="sidebar-logo">
             <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
-            <span>UMBB Portal</span>
+            <span>UMBB</span>
         </div>
         <ul class="sidebar-menu">
             <li class="active"><a href="/">Home</a></li>
@@ -54,7 +54,7 @@
                 <div class="ann-content">
                     <h3 class="ann-title">{{ ann.title }}</h3>
                     <p class="ann-text">{{ ann.content[:100] }}...</p>
-                    <div class="meta-info">📍 University Campus</div>
+                    <div class="meta-info"> University UMBB </div>
                 </div>
             </div>
             {% endfor %}
