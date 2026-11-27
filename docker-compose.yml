@@ -24,7 +24,7 @@ services:
     ports:
       - "5000:5000"
     environment:
-      DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/cloud_db
+      DATABASE_URL: postgresql+psycopg2://postgres:ikramikram@db:5432/cloud_db
       SECRET_KEY: super_secret_university_key_123
     depends_on:
       - db
