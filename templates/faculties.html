@@ -20,7 +20,7 @@
             <li><a href="/">Home</a></li>
             <li class="active"><a href="/faculties">Faculties</a></li>
             <li><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Dashboard</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
+            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Page</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
         </ul>
     </div>
     <div class="main-wrapper">

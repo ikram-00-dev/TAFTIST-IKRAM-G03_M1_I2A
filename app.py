@@ -87,7 +87,7 @@ def login():
         if admin and check_password_hash(admin.password_hash, password):
             session['admin_logged_in'] = True
             flash('Logged in successfully.', 'success')
-            return redirect(url_for('admin_dashboard'))
+            return redirect(url_for('admin_page'))
         flash('Invalid username or password.', 'danger')
     return render_template('login.html')
 
@@ -100,7 +100,7 @@ def logout():
 
 
 @app.route('/admin')
-def admin_dashboard():
+def admin_page():
     if not session.get('admin_logged_in'): return redirect(url_for('login'))
     announcements = Announcement.query.order_by(Announcement.created_at.desc()).all()
     faculties = Faculty.query.all()
@@ -130,7 +130,7 @@ def add_announcement():
         db.session.add(Announcement(title=title, content=content, image_url=image_url))
         db.session.commit()
         flash('Announcement added!', 'success')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 @app.route('/admin/update_announcement/<int:id>', methods=['POST'])
@@ -146,7 +146,7 @@ def update_announcement(id):
         ann.image_url = filename
     db.session.commit()
     flash('Announcement updated!', 'success')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 @app.route('/admin/delete_announcement/<int:id>', methods=['POST'])
@@ -156,7 +156,7 @@ def delete_announcement(id):
     db.session.delete(ann)
     db.session.commit()
     flash('Announcement deleted!', 'info')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 @app.route('/admin/add_faculty', methods=['POST'])
@@ -174,7 +174,7 @@ def add_faculty():
         db.session.add(Faculty(name=name, description=desc, logo_url=logo_url))
         db.session.commit()
         flash('Faculty added!', 'success')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 @app.route('/admin/delete_faculty/<int:id>', methods=['POST'])
@@ -184,7 +184,7 @@ def delete_faculty(id):
     db.session.delete(fac)
     db.session.commit()
     flash('Faculty deleted!', 'info')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 @app.route('/admin/add_department', methods=['POST'])
@@ -197,7 +197,7 @@ def add_department():
         db.session.add(Department(name=name, description=desc, faculty_id=faculty_id))
         db.session.commit()
         flash('Department added!', 'success')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 @app.route('/admin/delete_department/<int:id>', methods=['POST'])
@@ -207,7 +207,7 @@ def delete_department(id):
     db.session.delete(dept)
     db.session.commit()
     flash('Department deleted!', 'info')
-    return redirect(url_for('admin_dashboard'))
+    return redirect(url_for('admin_page'))
 
 
 with app.app_context():
