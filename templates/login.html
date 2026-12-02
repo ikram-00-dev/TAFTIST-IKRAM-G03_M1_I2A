@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('design', filename='style.css') }}">
     <style>
         body { display: flex; justify-content: center; align-items: center; height: 100vh; background: var(--bg-color); }
         .login-box { background: var(--white); padding: 40px; border-radius: 8px; border-top: 5px solid var(--accent); box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
@@ -13,7 +13,7 @@
 </head>
 <body>
     <div class="login-box">
-        <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">
+        <img src="{{ url_for('design', filename='uploads/umbb_logo.png') }}">
         <h2>Administrator Login</h2>
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}{% for category, message in messages %}<div class="alert" style="background: #f8d7da; color: #721c24;">{{ message }}</div>{% endfor %}{% endif %}

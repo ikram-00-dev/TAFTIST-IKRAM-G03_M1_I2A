@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('design', filename='style.css') }}">
 </head>
 <body>
     <div class="sidebar">
         <div class="sidebar-logo">
-            <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
+            <img src="{{ url_for('design', filename='uploads/umbb_logo.png') }}" alt="Logo">
             <span>UMBB</span>
         </div>
         <ul class="sidebar-menu">
@@ -17,7 +17,7 @@
             <li><a href="/faculties">Faculties</a></li>
             <li><a href="/announcements">Announcements</a></li>
             {% if session.get('admin_logged_in') %}
-                <li><a href="/admin">Admin Dashboard</a></li>
+                <li><a href="/admin">Admin Page</a></li>
                 <li><a href="/logout">Logout</a></li>
             {% else %}
                 <li><a href="/login">Admin Login</a></li>
@@ -48,7 +48,7 @@
             <div class="ann-card">
                 <div class="ann-image-wrapper">
                 {% if ann.image_url %}
-                   <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" class="ann-image">
+                   <img src="{{ url_for('design', filename='uploads/' + ann.image_url) }}" class="ann-image">
                 {% endif %}
                     <div class="date-badge"><span class="month">{{ ann.created_at.strftime('%b') }}</span><span class="day">{{ ann.created_at.strftime('%d') }}</span></div>
                 </div>

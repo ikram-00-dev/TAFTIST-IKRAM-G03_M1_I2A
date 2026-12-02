@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('design', filename='style.css') }}">
     <style>
         .faculty-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
         .fac-card { background: white; text-align: center; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
@@ -15,12 +15,12 @@
 </head>
 <body>
     <div class="sidebar">
-        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB </span></div>
+        <div class="sidebar-logo"><img src="{{ url_for('design', filename='uploads/umbb_logo.png') }}"><span>UMBB </span></div>
         <ul class="sidebar-menu">
             <li><a href="/">Home</a></li>
             <li class="active"><a href="/faculties">Faculties</a></li>
             <li><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Dashboard</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
+            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Page</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
         </ul>
     </div>
     <div class="main-wrapper">
@@ -29,9 +29,9 @@
             {% for fac in faculties %}
             <div class="fac-card">
                 {% if fac.logo_url %}
-                  <img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}">
+                  <img src="{{ url_for('design', filename='uploads/' + fac.logo_url) }}">
                 {% else %}
-                  <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">
+                  <img src="{{ url_for('design', filename='uploads/umbb_logo.png') }}">
                 {% endif %}
                 <h3>{{ fac.name }}</h3>
                 <p>{{ fac.description }}</p>
