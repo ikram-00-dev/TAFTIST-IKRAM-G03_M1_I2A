@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('design', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
     <!-- SIDEBAR -->
     <div class="sidebar">
         <div class="sidebar-logo">
-            <img src="{{ url_for('design', filename='uploads/umbb_logo.png') }}" alt="Logo">
+            <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
             <span>UMBB</span>
         </div>
         <ul class="sidebar-menu">
@@ -55,7 +55,7 @@
 
                 <label>Current Image</label>
                 {% if edit_ann.image_url %}
-                    <img src="{{ url_for('design', filename='uploads/' + edit_ann.image_url) }}" style="height: 100px; border-radius: 4px; margin-bottom: 15px; display: block;">
+                    <img src="{{ url_for('static', filename='uploads/' + edit_ann.image_url) }}" style="height: 100px; border-radius: 4px; margin-bottom: 15px; display: block;">
                 {% else %}
                     <p style="color: var(--text-light); margin-bottom: 15px;">No image uploaded.</p>
                 {% endif %}
