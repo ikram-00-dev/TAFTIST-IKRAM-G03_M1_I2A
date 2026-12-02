@@ -15,7 +15,7 @@
             <span>UMBB</span>
         </div>
         <ul class="sidebar-menu">
-            <li class="active"><a href="/admin">Dashboard</a></li>
+            <li class="active"><a href="/admin">Admin Page</a></li>
             <li><a href="/">View Public Site</a></li>
             <li class="menu-title">Management</li>
             <li><a href="#manage-announcements">Announcements</a></li>
@@ -65,7 +65,7 @@
 
                 <div style="display: flex; gap: 10px; margin-top: 25px;">
                     <button type="submit" class="btn-main" style="background: #cfa35c;">Update Announcement</button>
-                    <a href="{{ url_for('admin_dashboard') }}" class="btn-main" style="background: #999; text-align: center; text-decoration: none;">Cancel & Go Back</a>
+                    <a href="{{ url_for('admin_page') }}" class="btn-main" style="background: #999; text-align: center; text-decoration: none;">Cancel & Go Back</a>
                 </div>
             </form>
           </div>
@@ -123,7 +123,7 @@
                     <td>{{ ann.title }}</td>
                     <td>{{ ann.created_at.strftime('%Y-%m-%d') }}</td>
                     <td>
-                        <a href="{{ url_for('admin_dashboard', edit_ann=ann.announcement_id) }}" class="btn-sm btn-edit" style="text-decoration: none;">Edit</a>
+                        <a href="{{ url_for('admin_page', edit_ann=ann.announcement_id) }}" class="btn-sm btn-edit" style="text-decoration: none;">Edit</a>
                         <form method="POST" action="{{ url_for('delete_announcement', id=ann.announcement_id) }}" style="display:inline;">
                             <button type="submit" class="btn-sm btn-delete" onclick="return confirm('Delete?');">Delete</button>
                         </form>
