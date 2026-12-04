@@ -1,44 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        .faculty-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        .fac-card { background: white; text-align: center; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .fac-card img { height: 80px; object-fit: contain; margin-bottom: 15px; }
-        .fac-card h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
-        .fac-card p { color: var(--text-light); margin-bottom: 20px; font-size: 0.95rem; }
-        .btn-fac { display: inline-block; padding: 10px 20px; background: var(--accent); color: white; text-decoration: none; border-radius: 4px; font-weight: bold; }
-    </style>
-</head>
-<body>
-    <div class="sidebar">
-        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB </span></div>
-        <ul class="sidebar-menu">
-            <li><a href="/">Home</a></li>
-            <li class="active"><a href="/faculties">Faculties</a></li>
-            <li><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Page</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
-        </ul>
-    </div>
-    <div class="main-wrapper">
-        <h2 class="page-title">Our Faculties</h2>
-        <div class="faculty-grid">
-            {% for fac in faculties %}
-            <div class="fac-card">
-                {% if fac.logo_url %}
-                  <img src="{{ url_for('static', filename='uploads/' + fac.logo_url) }}">
-                {% else %}
-                  <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">
-                {% endif %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head"><div class="container"><h1>Faculties</h1><p>Choose a faculty to see its departments.</p></div></div>
+<section class="section">
+    <div class="container grid">
+        {% for fac in faculties %}
+        <article class="card">
+            <img class="card-img" src="{{ url_for('static', filename='uploads/' + fac.bg_image) }}" alt="">
+            <div class="card-body">
+                <img class="fac-logo" src="{{ url_for('static', filename='uploads/' + fac.logo) }}" alt="">
                 <h3>{{ fac.name }}</h3>
-                <p>{{ fac.description }}</p>
-                <a href="{{ url_for('faculty_detail', faculty_id=fac.faculty_id) }}" class="btn-fac">View Departments</a>
+                <span class="card-meta">{{ fac.location }}</span>
+                <a href="{{ url_for('faculty_detail', faculty_id=fac.id) }}" class="btn btn-sm">View departments</a>
             </div>
-            {% endfor %}
-        </div>
+        </article>
+        {% endfor %}
     </div>
-</body>
-</html>
+</section>
+{% endblock %}

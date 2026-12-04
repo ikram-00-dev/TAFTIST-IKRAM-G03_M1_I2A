@@ -1,38 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>UMBB | Announcements</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <div class="sidebar">
-        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB </span></div>
-        <ul class="sidebar-menu">
-            <li><a href="/">Home</a></li>
-            <li><a href="/faculties">Faculties</a></li>
-            <li class="active"><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Page</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
-        </ul>
-    </div>
-    <div class="main-wrapper">
-        <h2 class="page-title">All Announcements</h2>
-        <div class="announcement-grid">
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head"><div class="container"><h1>Announcements</h1><p>News and notices from the university.</p></div></div>
+<section class="section">
+    <div class="container">
+        {% if announcements %}
+        <div class="grid">
             {% for ann in announcements %}
-            <div class="ann-card">
-                <div class="ann-image-wrapper">
-                     {% if ann.image_url %}
-                          <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" class="ann-image">
-                     {% endif %}
-                    <div class="date-badge"><span class="month">{{ ann.created_at.strftime('%b') }}</span><span class="day">{{ ann.created_at.strftime('%d') }}</span></div>
+            <article class="card">
+                {% if ann.image_url %}
+                <img class="card-img" src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" alt="">
+                {% endif %}
+                <div class="card-body">
+                    <span class="card-meta">{{ ann.created_at.strftime('%d %B %Y') }}</span>
+                    <h3>{{ ann.title }}</h3>
+                    <p>{{ ann.content }}</p>
                 </div>
-                <div class="ann-content">
-                    <h3 class="ann-title">{{ ann.title }}</h3>
-                    <p class="ann-text">{{ ann.content }}</p>
-                </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
+        {% else %}
+        <div class="empty">No announcements yet.</div>
+        {% endif %}
     </div>
-</body>
-</html>
+</section>
+{% endblock %}

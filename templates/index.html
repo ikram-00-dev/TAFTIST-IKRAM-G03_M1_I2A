@@ -1,65 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <div class="sidebar">
-        <div class="sidebar-logo">
-            <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
-            <span>UMBB</span>
-        </div>
-        <ul class="sidebar-menu">
-            <li class="active"><a href="/">Home</a></li>
-            <li><a href="/faculties">Faculties</a></li>
-            <li><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}
-                <li><a href="/admin">Admin Page</a></li>
-                <li><a href="/logout">Logout</a></li>
-            {% else %}
-                <li><a href="/login">Admin Login</a></li>
-            {% endif %}
-        </ul>
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Welcome to University M'Hamed Bougara of Boumerdes</h1>
+        <p>Find the latest news, explore our faculties and see what each department offers.</p>
     </div>
+</section>
 
-    <div class="main-wrapper">
-        <div class="top-header">
-           <h2 class="page-title" style="margin:0; border:none;font-size:28px;">
-                Welcome to the Platform of University M'Hamed Bougara – Boumerdes
-           </h2>
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Recent announcements</h2>
+            <a href="{{ url_for('announcements_page') }}" class="btn btn-sm">View all announcements</a>
         </div>
-
-        <div class="hero-grid">
-            <div class="hero-card"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"><div class="hero-card-text">Academics</div></div>
-            <div class="hero-card"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"><div class="hero-card-text">Future Students</div></div>
-            <div class="hero-card"><img src="https://images.unsplash.com/photo-1758270705317-3ef6142d306f?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"><div class="hero-card-text">Student Life</div></div>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h2 class="page-title" style="margin:0; border:none;">Recent Announcements</h2>
-            <a href="/announcements" style="background: var(--accent); color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">View All</a>
-        </div>
-
-        <div class="announcement-grid">
+        {% if recent_announcements %}
+        <div class="grid">
             {% for ann in recent_announcements %}
-            <div class="ann-card">
-                <div class="ann-image-wrapper">
+            <article class="card">
                 {% if ann.image_url %}
-                   <img src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" class="ann-image">
+                <img class="card-img" src="{{ url_for('static', filename='uploads/' + ann.image_url) }}" alt="">
                 {% endif %}
-                    <div class="date-badge"><span class="month">{{ ann.created_at.strftime('%b') }}</span><span class="day">{{ ann.created_at.strftime('%d') }}</span></div>
+                <div class="card-body">
+                    <span class="card-meta">{{ ann.created_at.strftime('%d %B %Y') }}</span>
+                    <h3>{{ ann.title }}</h3>
+                    <p>{{ ann.content[:100] }}{% if ann.content|length > 100 %}…{% endif %}</p>
                 </div>
-                <div class="ann-content">
-                    <h3 class="ann-title">{{ ann.title }}</h3>
-                    <p class="ann-text">{{ ann.content[:100] }}...</p>
-                    <div class="meta-info"> University UMBB </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">No announcements yet.</div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section" style="padding-top:0">
+    <div class="container">
+        <div class="section-head">
+            <h2>Faculties</h2>
+            <a href="{{ url_for('faculties_page') }}" class="btn btn-sm">See all</a>
+        </div>
+        <div class="grid">
+            {% for fac in faculties %}
+            <article class="card">
+                <img class="card-img" src="{{ url_for('static', filename='uploads/' + fac.bg_image) }}" alt="">
+                <div class="card-body">
+                    <h3>{{ fac.name }}</h3>
+                    <span class="card-meta">{{ fac.location }}</span>
+                    <a href="{{ url_for('faculty_detail', faculty_id=fac.id) }}" class="btn btn-outline btn-sm">View departments</a>
                 </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
     </div>
-</body>
-</html>
+</section>
+{% endblock %}

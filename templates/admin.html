@@ -1,175 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-        <div class="sidebar-logo">
-            <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}" alt="Logo">
-            <span>UMBB</span>
-        </div>
-        <ul class="sidebar-menu">
-            <li class="active"><a href="/admin">Admin Page</a></li>
-            <li><a href="/">View Public Site</a></li>
-            <li class="menu-title">Management</li>
-            <li><a href="#manage-announcements">Announcements</a></li>
-            <li><a href="#manage-faculties">Faculties</a></li>
-            <li><a href="#manage-departments">Departments</a></li>
-            <li class="menu-title">System</li>
-            <li><a href="/logout" style="color: #e63625;">Log Out</a></li>
-        </ul>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <div class="main-wrapper">
-        <h2 class="page-title">Admin Page</h2>
-
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head"><div class="container"><h1>Admin</h1><p>Add, edit and delete announcements.</p></div></div>
+<section class="section">
+    <div class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
+            {% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}
         {% endwith %}
 
-        <!-- ========================================== -->
-        <!-- EDIT MODE: ONLY SHOW THIS SECTION -->
-        <!-- ========================================== -->
         {% if edit_ann %}
-          <div class="form-panel" style="margin: 0;">
-
-
-            <h3>Editing Announcement: {{ edit_ann.title }}</h3>
+        <div class="panel">
+            <h3>Edit announcement</h3>
             <form method="POST" action="{{ url_for('update_announcement', id=edit_ann.announcement_id) }}" enctype="multipart/form-data">
-                <label>Title</label>
-                <input type="text" name="title" value="{{ edit_ann.title }}" required>
-
-                <label>Content</label>
-                <textarea name="content" rows="6" required>{{ edit_ann.content }}</textarea>
-
-                <label>Current Image</label>
+                <label for="title">Title</label>
+                <input id="title" type="text" name="title" value="{{ edit_ann.title }}" required>
+                <label for="content">Content</label>
+                <textarea id="content" name="content" rows="6" required>{{ edit_ann.content }}</textarea>
                 {% if edit_ann.image_url %}
-                    <img src="{{ url_for('static', filename='uploads/' + edit_ann.image_url) }}" style="height: 100px; border-radius: 4px; margin-bottom: 15px; display: block;">
-                {% else %}
-                    <p style="color: var(--text-light); margin-bottom: 15px;">No image uploaded.</p>
+                <label>Current image</label>
+                <img class="current-img" src="{{ url_for('static', filename='uploads/' + edit_ann.image_url) }}" alt="">
                 {% endif %}
-
-                <label>Replace Image (Optional)</label>
-                <input type="file" name="image" accept="image/*" style="border: none; padding: 0;">
-
-                <div style="display: flex; gap: 10px; margin-top: 25px;">
-                    <button type="submit" class="btn-main" style="background: #cfa35c;">Update Announcement</button>
-                    <a href="{{ url_for('admin_page') }}" class="btn-main" style="background: #999; text-align: center; text-decoration: none;">Cancel & Go Back</a>
+                <label for="image">Replace image (optional)</label>
+                <input id="image" type="file" name="image" accept="image/*">
+                <div class="form-actions">
+                    <button type="submit" class="btn">Save changes</button>
+                    <a href="{{ url_for('admin_page') }}" class="btn btn-outline">Cancel</a>
                 </div>
             </form>
-          </div>
-
-
-        <!-- ========================================== -->
-        <!-- NORMAL MODE: SHOW EVERYTHING ELSE -->
-        <!-- ========================================== -->
+        </div>
         {% else %}
-
-        <!-- 1. Add Announcement -->
-        <div class="form-panel">
-            <h3>Add New Announcement</h3>
+        <div class="panel">
+            <h3>New announcement</h3>
             <form method="POST" action="{{ url_for('add_announcement') }}" enctype="multipart/form-data">
-                <label>Title</label><input type="text" name="title" required>
-                <label>Content</label><textarea name="content" rows="3" required></textarea>
-                <label>Upload Image (Optional)</label><input type="file" name="image" accept="image/*" style="border: none; padding: 0;">
-                <button type="submit" class="btn-main" style="margin-top: 15px;">Publish Announcement</button>
+                <label for="title">Title</label>
+                <input id="title" type="text" name="title" required>
+                <label for="content">Content</label>
+                <textarea id="content" name="content" rows="4" required></textarea>
+                <label for="image">Image (optional)</label>
+                <input id="image" type="file" name="image" accept="image/*">
+                <button type="submit" class="btn">Publish</button>
             </form>
         </div>
 
-        <!-- 2 & 3. Add Faculty & Department Side by Side -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px;">
-            <div class="form-panel" style="margin: 0;">
-                <h3>Add Faculty</h3>
-                <form method="POST" action="{{ url_for('add_faculty') }}" enctype="multipart/form-data">
-                    <label>Name</label><input type="text" name="name" required>
-                    <label>Description</label><textarea name="description" rows="2" required></textarea>
-                    <label>Logo</label><input type="file" name="logo" accept="image/*" style="border: none; padding: 0;">
-                    <button type="submit" class="btn-main" style="margin-top: 15px;">Add Faculty</button>
-                </form>
-            </div>
-
-            <div class="form-panel" style="margin: 0;">
-                <h3>Add Department</h3>
-                <form method="POST" action="{{ url_for('add_department') }}">
-                    <label>Name</label><input type="text" name="name" required>
-                    <label>Description</label><textarea name="description" rows="2" required></textarea>
-                    <label>Select Faculty</label>
-                    <select name="faculty_id" required>
-                        {% for fac in faculties %}<option value="{{ fac.faculty_id }}">{{ fac.name }}</option>{% endfor %}
-                    </select>
-                    <button type="submit" class="btn-main" style="margin-top: 15px;">Add Department</button>
-                </form>
-            </div>
+        <h2 id="manage-announcements" style="margin-bottom:16px">All announcements</h2>
+        {% if announcements %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Title</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for ann in announcements %}
+                    <tr>
+                        <td>{{ ann.title }}</td>
+                        <td>{{ ann.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td class="actions">
+                            <a href="{{ url_for('admin_page', edit_ann=ann.announcement_id) }}" class="btn btn-sm btn-outline">Edit</a>
+                            <form method="POST" action="{{ url_for('delete_announcement', id=ann.announcement_id) }}">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this announcement?');">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-
-        <!-- MANAGEMENT TABLES -->
-        <h2 class="page-title" id="manage-announcements" style="margin-top: 50px;">Manage Announcements</h2>
-        <table>
-            <thead><tr><th>Title</th><th>Date</th><th>Actions</th></tr></thead>
-            <tbody>
-                {% for ann in announcements %}
-                <tr>
-                    <td>{{ ann.title }}</td>
-                    <td>{{ ann.created_at.strftime('%Y-%m-%d') }}</td>
-                    <td>
-                        <a href="{{ url_for('admin_page', edit_ann=ann.announcement_id) }}" class="btn-sm btn-edit" style="text-decoration: none;">Edit</a>
-                        <form method="POST" action="{{ url_for('delete_announcement', id=ann.announcement_id) }}" style="display:inline;">
-                            <button type="submit" class="btn-sm btn-delete" onclick="return confirm('Delete?');">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <h2 class="page-title" id="manage-faculties">Manage Faculties</h2>
-        <table>
-            <thead><tr><th>Faculty</th><th>Departments</th><th>Action</th></tr></thead>
-            <tbody>
-                {% for fac in faculties %}
-                <tr>
-                    <td>{{ fac.name }}</td>
-                    <td>{{ fac.departments|length }}</td>
-                    <td>
-                        <form method="POST" action="{{ url_for('delete_faculty', id=fac.faculty_id) }}" style="display:inline;">
-                            <button type="submit" class="btn-sm btn-delete" onclick="return confirm('Delete faculty?');">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <h2 class="page-title" id="manage-departments">Manage Departments</h2>
-        <table>
-            <thead><tr><th>Department</th><th>Faculty</th><th>Action</th></tr></thead>
-            <tbody>
-                {% for dept in departments %}
-                <tr>
-                    <td>{{ dept.name }}</td>
-                    <td>{{ dept.faculty.name }}</td>
-                    <td>
-                        <form method="POST" action="{{ url_for('delete_department', id=dept.department_id) }}" style="display:inline;">
-                            <button type="submit" class="btn-sm btn-delete" onclick="return confirm('Delete department?');">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        {% endif %} <!-- End of the "if not edit_ann" block -->
+        {% else %}
+        <div class="empty">No announcements yet. Use the form above to publish the first one.</div>
+        {% endif %}
+        {% endif %}
     </div>
-</body>
-</html>
+</section>
+{% endblock %}

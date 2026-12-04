@@ -1,29 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: var(--bg-color); }
-        .login-box { background: var(--white); padding: 40px; border-radius: 8px; border-top: 5px solid var(--accent); box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
-        .login-box h2 { text-align: center; color: var(--primary); margin-bottom: 30px; }
-        .login-box img { display: block; margin: 0 auto 20px; height: 80px; }
-    </style>
-</head>
-<body>
-    <div class="login-box">
-        <img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}">
-        <h2>Administrator Login</h2>
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="login-wrap">
         {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}{% for category, message in messages %}<div class="alert" style="background: #f8d7da; color: #721c24;">{{ message }}</div>{% endfor %}{% endif %}
+            {% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}
         {% endwith %}
-        <form method="POST" action="{{ url_for('login') }}">
-            <label>Username</label><input type="text" name="username" required>
-            <label>Password</label><input type="password" name="password" required>
-            <button type="submit" class="btn-main" style="display: block; margin: 10px auto 0;">Sign In</button>
-        </form>
-        <div style="text-align: center; margin-top: 20px;"><a href="/" style="color: var(--text-light); text-decoration: none;">&larr; Back to Home</a></div>
+        <div class="panel">
+            <h1>Admin login</h1>
+            <form method="POST" action="{{ url_for('login') }}">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" autocomplete="username" required>
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+                <button type="submit" class="btn" style="width:100%">Sign in</button>
+            </form>
+        </div>
+        <a href="{{ url_for('home') }}">&larr; Back to home</a>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}

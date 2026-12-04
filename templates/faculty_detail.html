@@ -1,40 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>UMBB | Platform</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        .dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        .dept-card { background: white; padding: 25px; border-radius: 8px; border-left: 4px solid var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .dept-card h3 { color: var(--primary); margin-bottom: 10px; }
-    </style>
-</head>
-<body>
-    <div class="sidebar">
-        <div class="sidebar-logo"><img src="{{ url_for('static', filename='uploads/umbb_logo.png') }}"><span>UMBB Portal</span></div>
-        <ul class="sidebar-menu">
-            <li><a href="/">Home</a></li>
-            <li class="active"><a href="/faculties">Faculties</a></li>
-            <li><a href="/announcements">Announcements</a></li>
-            {% if session.get('admin_logged_in') %}<li><a href="/admin">Admin Page</a></li><li><a href="/logout">Logout</a></li>{% else %}<li><a href="/login">Admin Login</a></li>{% endif %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+    <div class="container">
+        <a class="back-link" href="{{ url_for('faculties_page') }}">&larr; All faculties</a>
+        <h1>{{ faculty.name }}</h1>
+        <p>{{ faculty.location }}</p>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <h2 style="margin-bottom:16px">Departments</h2>
+        <ul class="dept-list">
+            {% for dept in faculty.departments %}
+            <li>
+                <strong>{{ dept.name }}</strong>
+                <p>{{ dept.description }}</p>
+            </li>
+            {% endfor %}
         </ul>
     </div>
-    <div class="main-wrapper">
-        <h2 class="page-title">{{ faculty.name }}</h2>
-        <p style="margin-bottom: 30px; color: var(--text-light); font-size: 1.1rem;">{{ faculty.description }}</p>
-
-        <h3 style="color: var(--accent); margin-bottom: 20px; font-family: var(--font-title);">Departments</h3>
-        <div class="dept-grid">
-            {% for dept in faculty.departments %}
-            <div class="dept-card">
-                <h3>{{ dept.name }}</h3>
-                <p style="color: var(--text-light);">{{ dept.description }}</p>
-            </div>
-            {% else %}
-            <p>No departments added yet.</p>
-            {% endfor %}
-        </div>
-    </div>
-</body>
-</html>
+</section>
+{% endblock %}
